@@ -11,6 +11,8 @@ This is a static website built with HTML, CSS (Bootstrap 5), and vanilla JavaScr
 - `index.html` - Main website page
 - `css/website.css` - Custom styles
 - `js/main.js` - JavaScript functionality
+- `robots.txt` and `AGENTS.md` - Crawler and AI agent guidance
+- `thank-you.html` - Confirmation after a successful contact form submission
 - `images/` - Logo and service images
 - `CNAME` - Custom domain configuration
 
@@ -45,6 +47,16 @@ This is a static website built with HTML, CSS (Bootstrap 5), and vanilla JavaScr
 - Added smooth scroll behavior in CSS
 
 ## Local Development
+
+The contact form submits to Formspree. With JavaScript enabled, it uses a
+honeypot, a minimum fill time, and a hold-to-send button before submitting;
+without JavaScript it submits directly to Formspree. These measures discourage
+spam but are not security controls. Manage notification and spam settings in
+Formspree, and verify the form on the published site.
+
+The crawler rules allow search and AI-answer agents while requesting that
+training and bulk-collection crawlers stay out. `robots.txt` and `AGENTS.md`
+are voluntary instructions and cannot prevent access or harmful behavior.
 
 To run the website locally:
 
