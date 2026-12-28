@@ -142,6 +142,44 @@ body {
     color: red;
 }
 
+.hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.hold-button {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.hold-fill {
+    position: absolute;
+    inset: 0;
+    width: 0;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+.hold-button.holding .hold-fill {
+    width: 100%;
+    transition: width 1.5s linear;
+}
+
+.hold-label {
+    position: relative;
+}
+
+.form-error {
+    color: #842029;
+    font-weight: bold;
+}
+
 .logo-large {
     max-height: 300px;
 }

@@ -9,7 +9,7 @@
         <meta name="description" content="Pressure Kings provides expert pressure washing services for residential and commercial properties.">
         <meta name="keywords" content="pressure washing, professional pressure washing, residential pressure washing, commercial pressure washing, exterior cleaning, driveway cleaning, deck cleaning">
         <meta name="author" content="Pressure Kings">
-        <meta name="robots" content="index, follow, max-image-preview:large">
+        <meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
 
         <!-- Canonical URL -->
         <link rel="canonical" href="https://pressurekings.org">
@@ -261,6 +261,10 @@
             <!-- Contact Form -->
             <div class="col-md-7">
                 <form id="contact-form" action="https://formspree.io/f/mqapargl" method="POST" aria-label="Contact form">
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Leave this field empty</label>
+                        <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="mb-3">
                         <label for="subject" class="form-label">Subject <span class="required-asterisk">*</span></label>
                         <select name="subject" id="subject" class="form-select" required onchange="toggleServiceField(this.value)" aria-required="true">
@@ -291,22 +295,22 @@
 
                     <div class="mb-3">
                         <label for="name" class="form-label">Full Name <span class="required-asterisk">*</span></label>
-                        <input type="text" name="name" id="name" class="form-control" placeholder="Enter your full name, first and last" required aria-required="true">
+                        <input type="text" name="name" id="name" class="form-control" autocomplete="name" placeholder="Enter your full name, first and last" required aria-required="true">
                     </div>
 
                     <div class="mb-3">
                         <label for="email" class="form-label">Email <span class="required-asterisk">*</span></label>
-                        <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email address" required aria-required="true">
+                        <input type="email" name="email" id="email" class="form-control" autocomplete="email" placeholder="Enter your email address" required aria-required="true">
                     </div>
 
                     <div class="mb-3">
                         <label for="phone" class="form-label">Phone Number <span class="required-asterisk">*</span></label>
-                        <input type="tel" name="phone" id="phone" class="form-control" placeholder="Enter your phone number" required aria-required="true">
+                        <input type="tel" name="phone" id="phone" class="form-control" autocomplete="tel" placeholder="Enter your phone number" required aria-required="true">
                     </div>
 
                     <div class="mb-3">
                         <label for="address" class="form-label">Address <span class="required-asterisk">*</span></label>
-                        <input type="text" name="address" id="address" class="form-control" placeholder="Enter your address" required aria-required="true">
+                        <input type="text" name="address" id="address" class="form-control" autocomplete="street-address" placeholder="Enter your address" required aria-required="true">
                     </div>
 
                     <div class="mb-3">
@@ -319,7 +323,12 @@
                         <input type="text" name="jobTitle" id="job-title" class="form-control" placeholder="Enter your job title">
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="submit" id="hold-submit" class="btn btn-primary hold-button" aria-describedby="hold-hint">
+                        <span class="hold-fill" aria-hidden="true"></span><span id="hold-label" class="hold-label">Submit</span>
+                    </button>
+                    <p id="hold-hint" class="mt-2" hidden>Press and hold the button for about 1.5 seconds to send, using your mouse, touch, or the Space or Enter key.</p>
+                    <p id="contact-error" class="form-error mt-2" role="alert" hidden></p>
+                    <p class="mt-2">Your message will be sent through Formspree. Please do not include sensitive personal information.</p>
                 </form>
             </div>
         </div>
